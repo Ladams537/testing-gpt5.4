@@ -1,0 +1,608 @@
+{
+  "design_name": "EnviroSense Control Board Rev B",
+  "board": {
+    "dimensions_mm": {
+      "x": 96.0,
+      "y": 58.0
+    },
+    "layers": 4
+  },
+  "environment": {
+    "ambient_c": 55.0
+  },
+  "fabrication": {
+    "fab_class": "standard_4mil",
+    "panel_rail_mm": 4.0
+  },
+  "rails": [
+    {
+      "name": "VIN12",
+      "voltage_v": 12.0,
+      "source": "J1"
+    },
+    {
+      "name": "5V",
+      "voltage_v": 5.0,
+      "source_component": "U4"
+    },
+    {
+      "name": "3V3",
+      "voltage_v": 3.3,
+      "source_component": "U3"
+    },
+    {
+      "name": "1V8",
+      "voltage_v": 1.8,
+      "source_component": "U5"
+    }
+  ],
+  "components": [
+    {
+      "ref": "U4",
+      "name": "5 V Buck Regulator",
+      "type": "regulator",
+      "subtype": "buck",
+      "mpn": "BUCK5V-1A",
+      "package": "QFN-16",
+      "placement": {"x_mm": 12.0, "y_mm": 27.0},
+      "power_inputs": [{"rail": "VIN12", "current_draw_a": 0.463}],
+      "power_outputs": [{"rail": "5V", "max_current_a": 1.0, "theta_ja_c_per_w": 32.0, "max_junction_c": 125.0}],
+      "required_decoupling": [
+        {"rail": "VIN12", "count": 1, "max_distance_mm": 6.0},
+        {"rail": "5V", "count": 2, "max_distance_mm": 6.0}
+      ],
+      "efficiency": 0.88
+    },
+    {
+      "ref": "U3",
+      "name": "3.3 V LDO",
+      "type": "regulator",
+      "subtype": "ldo",
+      "mpn": "REG-3V3-HOT",
+      "package": "SOT-223",
+      "placement": {"x_mm": 22.0, "y_mm": 25.0},
+      "power_inputs": [{"rail": "5V", "current_draw_a": 0.828}],
+      "power_outputs": [{"rail": "3V3", "max_current_a": 0.6, "theta_ja_c_per_w": 52.0, "max_junction_c": 125.0}],
+      "required_decoupling": [
+        {"rail": "5V", "count": 1, "max_distance_mm": 5.0},
+        {"rail": "3V3", "count": 2, "max_distance_mm": 5.0}
+      ]
+    },
+    {
+      "ref": "U5",
+      "name": "1.8 V LDO",
+      "type": "regulator",
+      "subtype": "ldo",
+      "mpn": "REG-1V8-LDO",
+      "package": "SOT-23-5",
+      "placement": {"x_mm": 57.0, "y_mm": 31.0},
+      "power_inputs": [{"rail": "3V3", "current_draw_a": 0.165}],
+      "power_outputs": [{"rail": "1V8", "max_current_a": 0.15, "theta_ja_c_per_w": 60.0, "max_junction_c": 125.0}],
+      "required_decoupling": [
+        {"rail": "3V3", "count": 1, "max_distance_mm": 5.0},
+        {"rail": "1V8", "count": 1, "max_distance_mm": 5.0}
+      ]
+    },
+    {
+      "ref": "U1",
+      "name": "STM32 MCU",
+      "type": "microcontroller",
+      "mpn": "STM32F405RGT6",
+      "package": "QFN-64",
+      "pin_pitch_mm": 0.4,
+      "placement": {"x_mm": 48.0, "y_mm": 30.0},
+      "power_inputs": [{"rail": "3V3", "current_draw_a": 0.18}],
+      "required_decoupling": [{"rail": "3V3", "count": 4, "max_distance_mm": 5.0}],
+      "interfaces": [
+        {"type": "usb", "nets": ["USB_DP", "USB_DN"]},
+        {"type": "spi", "nets": ["SPI_SCK", "ADC_MISO", "ADC_MOSI", "ADC_CS"]}
+      ]
+    },
+    {
+      "ref": "U2",
+      "name": "WiFi Module",
+      "type": "wireless_module",
+      "mpn": "ESP32-WROOM-32E",
+      "package": "MODULE-38",
+      "placement": {"x_mm": 68.0, "y_mm": 42.0},
+      "power_inputs": [{"rail": "3V3", "current_draw_a": 0.36}],
+      "required_decoupling": [{"rail": "3V3", "count": 3, "max_distance_mm": 5.0}],
+      "interfaces": [{"type": "spi", "nets": ["SPI_SCK"]}]
+    },
+    {
+      "ref": "U6",
+      "name": "Precision ADC",
+      "type": "adc",
+      "mpn": "ADC16-PREC",
+      "package": "TQFP-32",
+      "placement": {"x_mm": 59.0, "y_mm": 24.0},
+      "power_inputs": [
+        {"rail": "3V3", "current_draw_a": 0.06},
+        {"rail": "1V8", "current_draw_a": 0.08}
+      ],
+      "required_decoupling": [
+        {"rail": "3V3", "count": 1, "max_distance_mm": 4.0},
+        {"rail": "1V8", "count": 1, "max_distance_mm": 4.0}
+      ],
+      "interfaces": [{"type": "spi", "nets": ["SPI_SCK", "ADC_MISO", "ADC_MOSI", "ADC_CS"]}]
+    },
+    {
+      "ref": "U7",
+      "name": "RS485 Transceiver",
+      "type": "transceiver",
+      "mpn": "RS485-TRANSCEIVER",
+      "package": "SOIC-8",
+      "placement": {"x_mm": 80.0, "y_mm": 36.0},
+      "power_inputs": [{"rail": "5V", "current_draw_a": 0.065}],
+      "required_decoupling": [{"rail": "5V", "count": 1, "max_distance_mm": 4.0}],
+      "interfaces": [{"type": "rs485", "nets": ["RS485_A", "RS485_B"]}]
+    },
+    {
+      "ref": "U8",
+      "name": "CAN Transceiver",
+      "type": "transceiver",
+      "mpn": "CAN-LEGACY-5V",
+      "package": "SOIC-8",
+      "placement": {"x_mm": 81.0, "y_mm": 15.0},
+      "power_inputs": [{"rail": "5V", "current_draw_a": 0.055}],
+      "required_decoupling": [{"rail": "5V", "count": 1, "max_distance_mm": 4.0}],
+      "interfaces": [{"type": "can", "nets": ["CAN_H", "CAN_L"]}]
+    },
+    {
+      "ref": "U9",
+      "name": "Low Noise Op-Amp",
+      "type": "analog",
+      "mpn": "OPAMP-LOWNOISE",
+      "package": "MSOP-8",
+      "placement": {"x_mm": 29.0, "y_mm": 41.0},
+      "power_inputs": [{"rail": "5V", "current_draw_a": 0.03}],
+      "required_decoupling": [{"rail": "5V", "count": 1, "max_distance_mm": 5.0}]
+    },
+    {
+      "ref": "U10",
+      "name": "SPI Flash",
+      "type": "memory",
+      "mpn": "SPI-FLASH-16M",
+      "package": "WSON-8",
+      "placement": {"x_mm": 52.0, "y_mm": 28.5},
+      "power_inputs": [{"rail": "3V3", "current_draw_a": 0.04}],
+      "required_decoupling": [{"rail": "3V3", "count": 1, "max_distance_mm": 4.0}]
+    },
+    {
+      "ref": "Y1",
+      "name": "24 MHz Oscillator",
+      "type": "clock",
+      "mpn": "OSC-24MHZ",
+      "package": "SMD-4",
+      "placement": {"x_mm": 44.0, "y_mm": 27.0},
+      "power_inputs": [{"rail": "3V3", "current_draw_a": 0.015}],
+      "required_decoupling": [{"rail": "3V3", "count": 1, "max_distance_mm": 4.0}]
+    },
+    {
+      "ref": "U11",
+      "name": "Temperature Sensor",
+      "type": "sensor",
+      "mpn": "TEMP-SENSOR-I2C",
+      "package": "DFN-6",
+      "placement": {"x_mm": 43.0, "y_mm": 33.0},
+      "power_inputs": [{"rail": "3V3", "current_draw_a": 0.008}],
+      "required_decoupling": [{"rail": "3V3", "count": 1, "max_distance_mm": 4.0}]
+    },
+    {
+      "ref": "U12",
+      "name": "Level Shifter",
+      "type": "logic",
+      "mpn": "LEVEL-SHIFTER-8CH",
+      "package": "TSSOP-16",
+      "placement": {"x_mm": 53.0, "y_mm": 31.5},
+      "power_inputs": [{"rail": "1V8", "current_draw_a": 0.05}],
+      "required_decoupling": [{"rail": "1V8", "count": 1, "max_distance_mm": 4.0}]
+    },
+    {
+      "ref": "U13",
+      "name": "IMU Sensor",
+      "type": "sensor",
+      "mpn": "TEMP-SENSOR-I2C",
+      "package": "LGA-14",
+      "placement": {"x_mm": 50.0, "y_mm": 24.5},
+      "power_inputs": [{"rail": "1V8", "current_draw_a": 0.035}],
+      "required_decoupling": [{"rail": "1V8", "count": 1, "max_distance_mm": 4.0}]
+    },
+    {
+      "ref": "J1",
+      "name": "USB-C Connector",
+      "type": "connector",
+      "mpn": "CONN-USB-C-16P",
+      "package": "USB-C",
+      "placement": {"x_mm": 5.0, "y_mm": 9.0}
+    },
+    {
+      "ref": "J2",
+      "name": "CAN Connector",
+      "type": "connector",
+      "mpn": "CONN-CAN-4P",
+      "package": "TH-4P",
+      "placement": {"x_mm": 93.0, "y_mm": 14.0}
+    },
+    {
+      "ref": "J3",
+      "name": "RS485 Connector",
+      "type": "connector",
+      "mpn": "CONN-RS485-4P",
+      "package": "TH-4P",
+      "placement": {"x_mm": 93.0, "y_mm": 38.0}
+    },
+    {
+      "ref": "J4",
+      "name": "Service Header",
+      "type": "connector",
+      "mpn": "CONN-RS485-4P",
+      "package": "TH-6P",
+      "placement": {"x_mm": 15.0, "y_mm": 50.0},
+      "pick_and_place_compatible": false
+    },
+    {
+      "ref": "R24",
+      "name": "Bias Resistor",
+      "type": "resistor",
+      "mpn": "RES-10K-0402",
+      "package": "0402",
+      "placement": {"x_mm": 45.0, "y_mm": 31.0},
+      "pad_copper_imbalance_pct": 41.0
+    },
+    {
+      "ref": "R25",
+      "name": "Bias Resistor",
+      "type": "resistor",
+      "mpn": "RES-10K-0402",
+      "package": "0402",
+      "placement": {"x_mm": 45.5, "y_mm": 29.5},
+      "pad_copper_imbalance_pct": 38.0
+    },
+    {
+      "ref": "R26",
+      "name": "Pull-Up Resistor",
+      "type": "resistor",
+      "mpn": "RES-4K7-0402",
+      "package": "0402",
+      "placement": {"x_mm": 47.0, "y_mm": 26.0},
+      "pad_copper_imbalance_pct": 10.0
+    },
+    {
+      "ref": "C101",
+      "name": "MCU Decoupling",
+      "type": "capacitor",
+      "mpn": "CAP-100N-0402",
+      "package": "0402",
+      "placement": {"x_mm": 46.0, "y_mm": 34.0}
+    },
+    {
+      "ref": "C102",
+      "name": "MCU Decoupling",
+      "type": "capacitor",
+      "mpn": "CAP-100N-0402",
+      "package": "0402",
+      "placement": {"x_mm": 49.0, "y_mm": 35.0}
+    },
+    {
+      "ref": "C103",
+      "name": "MCU Decoupling",
+      "type": "capacitor",
+      "mpn": "CAP-100N-0402",
+      "package": "0402",
+      "placement": {"x_mm": 51.0, "y_mm": 35.0}
+    },
+    {
+      "ref": "C104",
+      "name": "MCU Decoupling",
+      "type": "capacitor",
+      "mpn": "CAP-100N-0402",
+      "package": "0402",
+      "placement": {"x_mm": 53.0, "y_mm": 33.0}
+    }
+  ],
+  "decoupling_placements": [
+    {"component_ref": "U4", "rail": "VIN12", "count": 1, "distance_mm": 3.0},
+    {"component_ref": "U4", "rail": "5V", "count": 2, "distance_mm": 3.8},
+    {"component_ref": "U3", "rail": "5V", "count": 1, "distance_mm": 3.2},
+    {"component_ref": "U3", "rail": "3V3", "count": 2, "distance_mm": 4.1},
+    {"component_ref": "U5", "rail": "3V3", "count": 1, "distance_mm": 2.2},
+    {"component_ref": "U5", "rail": "1V8", "count": 1, "distance_mm": 4.0},
+    {"component_ref": "U1", "rail": "3V3", "count": 4, "distance_mm": 3.0},
+    {"component_ref": "U2", "rail": "3V3", "count": 3, "distance_mm": 4.2},
+    {"component_ref": "U6", "rail": "3V3", "count": 1, "distance_mm": 3.0},
+    {"component_ref": "U6", "rail": "1V8", "count": 1, "distance_mm": 3.5},
+    {"component_ref": "U7", "rail": "5V", "count": 1, "distance_mm": 3.0},
+    {"component_ref": "U8", "rail": "5V", "count": 0, "distance_mm": null},
+    {"component_ref": "U9", "rail": "5V", "count": 1, "distance_mm": 3.5},
+    {"component_ref": "U10", "rail": "3V3", "count": 1, "distance_mm": 2.8},
+    {"component_ref": "Y1", "rail": "3V3", "count": 1, "distance_mm": 2.2},
+    {"component_ref": "U11", "rail": "3V3", "count": 1, "distance_mm": 2.5},
+    {"component_ref": "U12", "rail": "1V8", "count": 1, "distance_mm": 3.2},
+    {"component_ref": "U13", "rail": "1V8", "count": 1, "distance_mm": 3.0}
+  ],
+  "routing": [
+    {
+      "net": "USB_DP",
+      "pair_id": "USB_HS",
+      "signal_class": "usb_hs",
+      "layer": "Top",
+      "length_mm": 46.2,
+      "impedance_ohm": 78.0,
+      "target_impedance_ohm": 90.0,
+      "tolerance_pct": 10.0,
+      "stub_length_mm": 1.5,
+      "max_stub_length_mm": 10.0,
+      "termination_required": false,
+      "termination_present": false,
+      "adjacent_high_speed": ["USB_DN", "SPI_SCK"],
+      "parallel_run_mm": 24.0,
+      "min_spacing_mm": 0.08,
+      "trace_width_mm": 0.11,
+      "max_skew_mm": 0.75
+    },
+    {
+      "net": "USB_DN",
+      "pair_id": "USB_HS",
+      "signal_class": "usb_hs",
+      "layer": "Top",
+      "length_mm": 41.0,
+      "impedance_ohm": 79.0,
+      "target_impedance_ohm": 90.0,
+      "tolerance_pct": 10.0,
+      "stub_length_mm": 1.4,
+      "max_stub_length_mm": 10.0,
+      "termination_required": false,
+      "termination_present": false,
+      "adjacent_high_speed": ["USB_DP"],
+      "parallel_run_mm": 24.0,
+      "min_spacing_mm": 0.08,
+      "trace_width_mm": 0.11,
+      "max_skew_mm": 0.75
+    },
+    {
+      "net": "CAN_H",
+      "pair_id": "CAN_BUS",
+      "signal_class": "can",
+      "layer": "Bottom",
+      "length_mm": 68.0,
+      "impedance_ohm": 118.0,
+      "target_impedance_ohm": 120.0,
+      "tolerance_pct": 10.0,
+      "stub_length_mm": 18.0,
+      "max_stub_length_mm": 10.0,
+      "termination_required": true,
+      "termination_present": false,
+      "adjacent_high_speed": [],
+      "parallel_run_mm": 18.0,
+      "min_spacing_mm": 0.18,
+      "trace_width_mm": 0.18,
+      "max_skew_mm": 2.0
+    },
+    {
+      "net": "CAN_L",
+      "pair_id": "CAN_BUS",
+      "signal_class": "can",
+      "layer": "Bottom",
+      "length_mm": 69.0,
+      "impedance_ohm": 119.0,
+      "target_impedance_ohm": 120.0,
+      "tolerance_pct": 10.0,
+      "stub_length_mm": 17.0,
+      "max_stub_length_mm": 10.0,
+      "termination_required": true,
+      "termination_present": false,
+      "adjacent_high_speed": [],
+      "parallel_run_mm": 18.0,
+      "min_spacing_mm": 0.18,
+      "trace_width_mm": 0.18,
+      "max_skew_mm": 2.0
+    },
+    {
+      "net": "SPI_SCK",
+      "signal_class": "spi",
+      "layer": "Top",
+      "length_mm": 38.0,
+      "impedance_ohm": 50.0,
+      "target_impedance_ohm": 50.0,
+      "tolerance_pct": 10.0,
+      "stub_length_mm": 1.0,
+      "max_stub_length_mm": 10.0,
+      "termination_required": false,
+      "termination_present": false,
+      "adjacent_high_speed": ["USB_DP"],
+      "parallel_run_mm": 29.0,
+      "min_spacing_mm": 0.08,
+      "trace_width_mm": 0.085
+    },
+    {
+      "net": "ADC_MISO",
+      "signal_class": "spi",
+      "layer": "Inner1",
+      "length_mm": 20.0,
+      "impedance_ohm": 50.0,
+      "target_impedance_ohm": 50.0,
+      "tolerance_pct": 10.0,
+      "stub_length_mm": 0.8,
+      "max_stub_length_mm": 10.0,
+      "termination_required": false,
+      "termination_present": false,
+      "adjacent_high_speed": [],
+      "parallel_run_mm": 8.0,
+      "min_spacing_mm": 0.11,
+      "trace_width_mm": 0.11
+    },
+    {
+      "net": "RS485_A",
+      "pair_id": "RS485_BUS",
+      "signal_class": "rs485",
+      "layer": "Bottom",
+      "length_mm": 62.0,
+      "impedance_ohm": 115.0,
+      "target_impedance_ohm": 120.0,
+      "tolerance_pct": 10.0,
+      "stub_length_mm": 16.0,
+      "max_stub_length_mm": 10.0,
+      "termination_required": false,
+      "termination_present": false,
+      "adjacent_high_speed": [],
+      "parallel_run_mm": 14.0,
+      "min_spacing_mm": 0.18,
+      "trace_width_mm": 0.18
+    }
+  ],
+  "vias": [
+    {"net": "USB_DP", "drill_mm": 0.18, "annular_ring_mm": 0.07},
+    {"net": "SPI_SCK", "drill_mm": 0.20, "annular_ring_mm": 0.12}
+  ],
+  "rework_footprints": [
+    {
+      "pair_id": "CAN_BUS",
+      "nets": ["CAN_H", "CAN_L"],
+      "available": false
+    }
+  ],
+  "bom": [
+    {"refs": ["U4"], "mpn": "BUCK5V-1A", "category": "regulator"},
+    {"refs": ["U3"], "mpn": "REG-3V3-HOT", "category": "regulator"},
+    {"refs": ["U5"], "mpn": "REG-1V8-LDO", "category": "regulator"},
+    {"refs": ["U1"], "mpn": "STM32F405RGT6", "category": "microcontroller"},
+    {"refs": ["U2"], "mpn": "ESP32-WROOM-32E", "category": "wireless_module"},
+    {"refs": ["U6"], "mpn": "ADC16-PREC", "category": "adc"},
+    {"refs": ["U7"], "mpn": "RS485-TRANSCEIVER", "category": "transceiver"},
+    {"refs": ["U8"], "mpn": "CAN-LEGACY-5V", "category": "transceiver"},
+    {"refs": ["U9"], "mpn": "OPAMP-LOWNOISE", "category": "analog"},
+    {"refs": ["U10"], "mpn": "SPI-FLASH-16M", "category": "memory"},
+    {"refs": ["Y1"], "mpn": "OSC-24MHZ", "category": "clock"},
+    {"refs": ["U11"], "mpn": "TEMP-SENSOR-I2C", "category": "sensor"},
+    {"refs": ["U12"], "mpn": "LEVEL-SHIFTER-8CH", "category": "logic"},
+    {"refs": ["U13"], "mpn": "TEMP-SENSOR-I2C", "category": "sensor"},
+    {"refs": ["J1"], "mpn": "CONN-USB-C-16P", "category": "connector"},
+    {"refs": ["J2"], "mpn": "CONN-CAN-4P", "category": "connector"},
+    {"refs": ["J3"], "mpn": "CONN-RS485-4P", "category": "connector"},
+    {"refs": ["J4"], "mpn": "CONN-RS485-4P", "category": "connector"},
+    {"refs": ["R24", "R25", "R26"], "mpn": "RES-10K-0402", "category": "resistor"},
+    {"refs": ["C101", "C102", "C103", "C104"], "mpn": "CAP-100N-0402", "category": "capacitor"}
+  ],
+  "intentional_issues": [
+    {
+      "issue_id": "PWR-3V3-OVERLOAD",
+      "domain": "power",
+      "category": "rail_overload",
+      "references": ["U3", "3V3"],
+      "description": "3.3 V LDO is intentionally overloaded."
+    },
+    {
+      "issue_id": "PWR-U3-THERMAL",
+      "domain": "power",
+      "category": "thermal_margin",
+      "references": ["U3", "3V3"],
+      "description": "3.3 V LDO intentionally exceeds safe thermal margin."
+    },
+    {
+      "issue_id": "PWR-1V8-OVERLOAD",
+      "domain": "power",
+      "category": "rail_overload",
+      "references": ["U5", "1V8"],
+      "description": "1.8 V LDO is intentionally overloaded."
+    },
+    {
+      "issue_id": "PWR-U8-DECOUPLING",
+      "domain": "power",
+      "category": "decoupling",
+      "references": ["U8", "5V"],
+      "description": "CAN transceiver intentionally has no local decoupling."
+    },
+    {
+      "issue_id": "SI-USB-IMPEDANCE",
+      "domain": "signal_integrity",
+      "category": "impedance_mismatch",
+      "references": ["USB_HS"],
+      "description": "USB differential routing intentionally misses impedance target."
+    },
+    {
+      "issue_id": "SI-USB-SKEW",
+      "domain": "signal_integrity",
+      "category": "diff_pair_skew",
+      "references": ["USB_HS"],
+      "description": "USB differential pair intentionally exceeds skew limit."
+    },
+    {
+      "issue_id": "SI-CAN-TERMINATION",
+      "domain": "signal_integrity",
+      "category": "termination",
+      "references": ["CAN_BUS"],
+      "description": "CAN bus intentionally lacks termination."
+    },
+    {
+      "issue_id": "SI-SPI-CROSSTALK",
+      "domain": "signal_integrity",
+      "category": "crosstalk",
+      "references": ["SPI_SCK"],
+      "description": "SPI clock intentionally routes too close to another high-speed net."
+    },
+    {
+      "issue_id": "BOM-U3-COST",
+      "domain": "bom_cost",
+      "category": "cost_outlier",
+      "references": ["U3"],
+      "description": "3.3 V regulator is intentionally priced above category norm."
+    },
+    {
+      "issue_id": "BOM-U8-SINGLE-SOURCE",
+      "domain": "bom_cost",
+      "category": "single_source",
+      "references": ["U8"],
+      "description": "CAN transceiver is intentionally single-sourced."
+    },
+    {
+      "issue_id": "BOM-U8-OBSOLESCENCE",
+      "domain": "bom_cost",
+      "category": "obsolescence",
+      "references": ["U8"],
+      "description": "CAN transceiver is intentionally NRND."
+    },
+    {
+      "issue_id": "DFM-SPI-WIDTH",
+      "domain": "manufacturability",
+      "category": "trace_width",
+      "references": ["SPI_SCK"],
+      "description": "SPI clock is intentionally narrower than the fab minimum."
+    },
+    {
+      "issue_id": "DFM-USB-VIA",
+      "domain": "manufacturability",
+      "category": "via_geometry",
+      "references": ["USB_DP"],
+      "description": "USB differential via intentionally violates drill and annular rules."
+    },
+    {
+      "issue_id": "DFM-U1-DENSITY",
+      "domain": "manufacturability",
+      "category": "placement_density",
+      "references": ["U1"],
+      "description": "MCU area is intentionally over-packed."
+    },
+    {
+      "issue_id": "DFM-R24-TOMBSTONING",
+      "domain": "manufacturability",
+      "category": "tombstoning",
+      "references": ["R24"],
+      "description": "R24 intentionally has copper imbalance that can tombstone it."
+    },
+    {
+      "issue_id": "XREV-U8-NOISE",
+      "domain": "signal_integrity",
+      "category": "power_noise_correlation",
+      "references": ["U8"],
+      "description": "Cross-review should connect the missing CAN decoupling to bus edge quality risk."
+    },
+    {
+      "issue_id": "XREV-CAN-REWORK",
+      "domain": "manufacturability",
+      "category": "reworkability",
+      "references": ["CAN_BUS"],
+      "description": "Cross-review should identify that the missing CAN termination has no fallback footprint."
+    }
+  ]
+}

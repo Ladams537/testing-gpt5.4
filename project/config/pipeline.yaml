@@ -1,0 +1,52 @@
+# Local IoT streaming pipeline configuration.
+# All paths resolve relative to the /project directory when they are not absolute.
+
+generator:
+  # Main sample run uses 60 devices across all 3 required device types.
+  device_count: 60
+  partitions: 4
+  duration_minutes: 6
+  # Start at 03:00 UTC so contextual "wrong time" anomalies are meaningful.
+  start_time_utc: "2026-03-15T03:00:00+00:00"
+  random_seed: 7
+  frequencies:
+    minimum_hz: 1
+    maximum_hz: 4
+  # After this many queue messages, a subset of devices starts emitting new fields.
+  schema_evolution_after_messages: 900
+  schema_evolution_fraction: 0.35
+  # Overall anomaly pressure across point + contextual + collective patterns.
+  anomaly_rate: 0.08
+  warmup_messages: 14
+  collective_device_fraction: 0.2
+  point_share: 0.5
+  contextual_share: 0.3
+  collective_share: 0.2
+
+queue:
+  # Records consumed per partition per micro-batch.
+  batch_size: 250
+  backpressure_high_watermark: 2200
+  backpressure_sleep_seconds: 0.02
+  queue_depth_sample_interval: 1
+
+processing:
+  window_size: 30
+  baseline_window_size: 90
+  min_history: 12
+  zscore_threshold: 2.4
+  modified_zscore_threshold: 3.2
+  anomaly_threshold: 0.58
+  statistical_weight: 0.62
+  ml_weight: 0.38
+  model_retrain_interval: 120
+  model_training_window: 1200
+  model_min_samples: 60
+  contamination: 0.08
+  processing_delay_ms: 0
+
+storage:
+  retention_hours: 36
+
+paths:
+  base_dir: "data"

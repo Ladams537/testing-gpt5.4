@@ -1,0 +1,49 @@
+.DS_Store
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+.venv/
+**/.venv/
+build/
+**/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.o.d
+*.a
+*.bin
+*.out
+
+# Local datasets, generated queues, metrics, databases, and downloaded corpora.
+**/data/
+**/__MACOSX/
+*.duckdb
+*.db
+*.sqlite
+*.parquet
+*.npz
+*.npy
+*.jsonl
+dataset_manifest.csv
+*_manifest.csv
+
+# Audio corpora and speech-command samples are intentionally kept out of Git.
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.aac
+
+# Downloaded or generated dataset bundles.
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# External checkout kept local; add as a submodule later if it needs to be published.
+EdgeAI/tflite-micro/

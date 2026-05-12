@@ -1,0 +1,1473 @@
+{
+  "design_name": "EnviroSense Control Board Rev B",
+  "generated_at": "2026-03-15T20:25:38.217174+00:00",
+  "status": "fail",
+  "executive_summary": {
+    "status": "fail",
+    "critical_issue_count": 8,
+    "warning_issue_count": 25,
+    "info_issue_count": 0,
+    "cross_review_new_findings": 2,
+    "total_messages_exchanged": 76
+  },
+  "domains": {
+    "bom_cost": [
+      {
+        "finding_id": "9bdf7c5f-b69f-4a4e-b30e-e2d432ccdcb6",
+        "agent_id": "agent.bom",
+        "domain": "bom_cost",
+        "title": "U3 has elevated obsolescence risk",
+        "severity": "warning",
+        "category": "obsolescence",
+        "description": "REG-3V3-HOT is active and has been in the market for 13 years.",
+        "component_refs": [
+          "U3"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "mpn": "REG-3V3-HOT",
+          "lifecycle": "ACTIVE",
+          "age_years": 13,
+          "suggested_alternatives": [
+            {
+              "mpn": "LDO33-500",
+              "unit_price_usd": 1.9
+            },
+            {
+              "mpn": "LDO33-1A",
+              "unit_price_usd": 2.65
+            }
+          ]
+        },
+        "recommendations": [
+          "Replace REG-3V3-HOT with a current-life-cycle alternative before release."
+        ],
+        "related_findings": [],
+        "tags": [
+          "lifecycle"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "4ed65cc9-112a-4653-93ee-f75cc3e2a293",
+        "agent_id": "agent.bom",
+        "domain": "bom_cost",
+        "title": "U3 is a BOM cost outlier",
+        "severity": "warning",
+        "category": "cost_outlier",
+        "description": "REG-3V3-HOT costs $3.40, materially above the $2.17 category median.",
+        "component_refs": [
+          "U3"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "mpn": "REG-3V3-HOT",
+          "unit_price_usd": 3.4,
+          "category_median_usd": 2.17,
+          "suggested_alternatives": [
+            {
+              "mpn": "LDO33-500",
+              "unit_price_usd": 1.9
+            },
+            {
+              "mpn": "LDO33-1A",
+              "unit_price_usd": 2.65
+            }
+          ],
+          "intentional_issue_id": "BOM-U3-COST"
+        },
+        "recommendations": [
+          "Evaluate lower-cost alternatives for REG-3V3-HOT without violating electrical margins."
+        ],
+        "related_findings": [],
+        "tags": [
+          "cost"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "d4dde9c0-072a-4e35-9615-924ff32c5e36",
+        "agent_id": "agent.bom",
+        "domain": "bom_cost",
+        "title": "U8 has elevated obsolescence risk",
+        "severity": "warning",
+        "category": "obsolescence",
+        "description": "CAN-LEGACY-5V is nrnd and has been in the market for 20 years.",
+        "component_refs": [
+          "U8"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "mpn": "CAN-LEGACY-5V",
+          "lifecycle": "NRND",
+          "age_years": 20,
+          "suggested_alternatives": [
+            {
+              "mpn": "CAN-FD-MODERN",
+              "unit_price_usd": 1.65
+            }
+          ],
+          "intentional_issue_id": "BOM-U8-OBSOLESCENCE"
+        },
+        "recommendations": [
+          "Replace CAN-LEGACY-5V with a current-life-cycle alternative before release."
+        ],
+        "related_findings": [],
+        "tags": [
+          "lifecycle"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "256ed9c2-aa07-4fae-aa65-52bf6dd9eda6",
+        "agent_id": "agent.bom",
+        "domain": "bom_cost",
+        "title": "U8 is a BOM cost outlier",
+        "severity": "warning",
+        "category": "cost_outlier",
+        "description": "CAN-LEGACY-5V costs $2.80, materially above the $1.50 category median.",
+        "component_refs": [
+          "U8"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "mpn": "CAN-LEGACY-5V",
+          "unit_price_usd": 2.8,
+          "category_median_usd": 1.5,
+          "suggested_alternatives": [
+            {
+              "mpn": "CAN-FD-MODERN",
+              "unit_price_usd": 1.65
+            }
+          ]
+        },
+        "recommendations": [
+          "Evaluate lower-cost alternatives for CAN-LEGACY-5V without violating electrical margins."
+        ],
+        "related_findings": [],
+        "tags": [
+          "cost"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "992e9329-8a8d-4065-8c92-46bcd524c297",
+        "agent_id": "agent.bom",
+        "domain": "bom_cost",
+        "title": "U8 is single-sourced",
+        "severity": "warning",
+        "category": "single_source",
+        "description": "CAN-LEGACY-5V is only available from a single source, increasing supply continuity risk.",
+        "component_refs": [
+          "U8"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "mpn": "CAN-LEGACY-5V",
+          "sources": 1,
+          "suggested_alternatives": [
+            {
+              "mpn": "CAN-FD-MODERN",
+              "unit_price_usd": 1.65
+            }
+          ],
+          "intentional_issue_id": "BOM-U8-SINGLE-SOURCE"
+        },
+        "recommendations": [
+          "Qualify at least one alternate source or replacement for CAN-LEGACY-5V."
+        ],
+        "related_findings": [],
+        "tags": [
+          "sourcing"
+        ],
+        "phase": "initial"
+      }
+    ],
+    "manufacturability": [
+      {
+        "finding_id": "b505bb8d-ac8e-4f27-95d8-b63c94e6a83b",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "SPI_SCK trace width is below fab minimum",
+        "severity": "critical",
+        "category": "trace_width",
+        "description": "SPI_SCK is 0.085 mm wide, below the 0.100 mm requirement for standard_4mil.",
+        "component_refs": [],
+        "net_refs": [
+          "SPI_SCK"
+        ],
+        "evidence": {
+          "net": "SPI_SCK",
+          "trace_width_mm": 0.085,
+          "required_min_width_mm": 0.1,
+          "intentional_issue_id": "DFM-SPI-WIDTH"
+        },
+        "recommendations": [
+          "Widen SPI_SCK or move it to a fab process that supports finer geometry."
+        ],
+        "related_findings": [],
+        "tags": [
+          "fab_rules"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "e67a5173-3b46-413f-abfe-f16b0da5e95d",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "Via on USB_DP violates drill or annular rules",
+        "severity": "critical",
+        "category": "via_geometry",
+        "description": "USB_DP uses a 0.180 mm drill and 0.070 mm annular ring, below the fab limits.",
+        "component_refs": [],
+        "net_refs": [
+          "USB_DP"
+        ],
+        "evidence": {
+          "net": "USB_DP",
+          "drill_mm": 0.18,
+          "annular_ring_mm": 0.07,
+          "required_min_drill_mm": 0.2,
+          "required_min_annular_ring_mm": 0.1,
+          "intentional_issue_id": "DFM-USB-VIA"
+        },
+        "recommendations": [
+          "Increase via drill or pad diameter on USB_DP to meet fab capabilities."
+        ],
+        "related_findings": [],
+        "tags": [
+          "fab_rules"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "b55cdab0-3155-4578-b802-28bb1bfd60cc",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "Board outline is awkward for standard panelization",
+        "severity": "warning",
+        "category": "panelization",
+        "description": "The board plus 4.0 mm rails requires 104.0 x 66.0 mm, exceeding the standard 100 x 100 mm panel.",
+        "component_refs": [],
+        "net_refs": [],
+        "evidence": {
+          "board_size_mm": [
+            96.0,
+            58.0
+          ],
+          "required_panel_size_mm": [
+            104.0,
+            66.0
+          ]
+        },
+        "recommendations": [
+          "Adjust board outline or rail strategy so the design fits a standard assembly panel."
+        ],
+        "related_findings": [],
+        "tags": [
+          "panelization"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "9206273e-6e7a-4d23-8d7d-3ae88e0f9f6b",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "CAN_BUS lacks any rework footprint for the missing termination",
+        "severity": "warning",
+        "category": "reworkability",
+        "description": "CAN_BUS has no reserved footprint near the connector, so adding the missing termination would require a board respin rather than a simple ECO.",
+        "component_refs": [],
+        "net_refs": [
+          "CAN_H",
+          "CAN_L"
+        ],
+        "evidence": {
+          "pair_id": "CAN_BUS",
+          "available": false,
+          "linked_si_finding": "b401d0d0-a919-407c-b49f-a5c11c7c9fbf",
+          "intentional_issue_id": "XREV-CAN-REWORK"
+        },
+        "recommendations": [
+          "Reserve a DNI termination footprint for CAN_BUS in the next layout iteration."
+        ],
+        "related_findings": [
+          "b401d0d0-a919-407c-b49f-a5c11c7c9fbf"
+        ],
+        "tags": [
+          "cross_domain",
+          "eco_risk"
+        ],
+        "phase": "cross_review"
+      },
+      {
+        "finding_id": "58a68d1d-60fd-4e19-9a20-a880dd865c96",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "J4 is not compatible with standard pick-and-place flow",
+        "severity": "warning",
+        "category": "pick_and_place",
+        "description": "J4 requires manual placement or a special feeder, which breaks the standard assembly flow.",
+        "component_refs": [
+          "J4"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "component_ref": "J4",
+          "pick_and_place_compatible": false
+        },
+        "recommendations": [
+          "Use a compatible alternate package or plan a dedicated manual assembly step for J4."
+        ],
+        "related_findings": [],
+        "tags": [
+          "assembly"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "5e2d0967-3a44-4583-86b0-903101871837",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "R24 is prone to tombstoning",
+        "severity": "warning",
+        "category": "tombstoning",
+        "description": "R24 has 41% pad copper imbalance in a 0402 package.",
+        "component_refs": [
+          "R24"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "component_ref": "R24",
+          "pad_copper_imbalance_pct": 41.0,
+          "intentional_issue_id": "DFM-R24-TOMBSTONING"
+        },
+        "recommendations": [
+          "Balance copper and thermal relief around R24 to reduce tombstoning risk."
+        ],
+        "related_findings": [],
+        "tags": [
+          "assembly"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "4b1a3888-d04e-4e46-9f53-2c29d4d0407f",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "R25 is prone to tombstoning",
+        "severity": "warning",
+        "category": "tombstoning",
+        "description": "R25 has 38% pad copper imbalance in a 0402 package.",
+        "component_refs": [
+          "R25"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "component_ref": "R25",
+          "pad_copper_imbalance_pct": 38.0
+        },
+        "recommendations": [
+          "Balance copper and thermal relief around R25 to reduce tombstoning risk."
+        ],
+        "related_findings": [],
+        "tags": [
+          "assembly"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "277286c8-8bfc-4046-be41-dbb88cfff9d2",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "SPI_SCK spacing is below fab minimum",
+        "severity": "warning",
+        "category": "trace_spacing",
+        "description": "SPI_SCK only maintains 0.080 mm spacing, below the 0.100 mm fabrication minimum.",
+        "component_refs": [],
+        "net_refs": [
+          "SPI_SCK"
+        ],
+        "evidence": {
+          "net": "SPI_SCK",
+          "min_spacing_mm": 0.08,
+          "required_min_spacing_mm": 0.1
+        },
+        "recommendations": [
+          "Increase spacing around SPI_SCK to meet fab clearance limits."
+        ],
+        "related_findings": [],
+        "tags": [
+          "fab_rules"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "e0b45594-823b-491f-8427-3ffd112c7dc9",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "U1 has elevated solder-bridging risk",
+        "severity": "warning",
+        "category": "solder_bridging",
+        "description": "U1 uses 0.40 mm pitch in a congested region, raising bridging risk.",
+        "component_refs": [
+          "U1"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "component_ref": "U1",
+          "pin_pitch_mm": 0.4,
+          "local_density": 11.5
+        },
+        "recommendations": [
+          "Open spacing around U1 or tighten stencil/paste strategy before manufacture."
+        ],
+        "related_findings": [],
+        "tags": [
+          "assembly"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "00ef7d99-c335-4853-bf76-e8ab5adffe4c",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "U1 placement density is too high for robust assembly",
+        "severity": "warning",
+        "category": "placement_density",
+        "description": "The area around U1 reaches 11.5 components/cm^2, above the 9.0 guideline.",
+        "component_refs": [
+          "U1"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "component_ref": "U1",
+          "local_density_components_per_cm2": 11.5,
+          "density_limit": 9,
+          "si_dependency_present": true,
+          "intentional_issue_id": "DFM-U1-DENSITY"
+        },
+        "recommendations": [
+          "Spread passives away from U1 to create assembly escape room and probe access."
+        ],
+        "related_findings": [],
+        "tags": [
+          "assembly"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "1f261bf8-4fad-4788-b72a-ecf8e34826b5",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "USB_DN spacing is below fab minimum",
+        "severity": "warning",
+        "category": "trace_spacing",
+        "description": "USB_DN only maintains 0.080 mm spacing, below the 0.100 mm fabrication minimum.",
+        "component_refs": [],
+        "net_refs": [
+          "USB_DN"
+        ],
+        "evidence": {
+          "net": "USB_DN",
+          "min_spacing_mm": 0.08,
+          "required_min_spacing_mm": 0.1
+        },
+        "recommendations": [
+          "Increase spacing around USB_DN to meet fab clearance limits."
+        ],
+        "related_findings": [],
+        "tags": [
+          "fab_rules"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "b5ba8d2c-a992-490b-8ac1-c590eba4d55e",
+        "agent_id": "agent.dfm",
+        "domain": "manufacturability",
+        "title": "USB_DP spacing is below fab minimum",
+        "severity": "warning",
+        "category": "trace_spacing",
+        "description": "USB_DP only maintains 0.080 mm spacing, below the 0.100 mm fabrication minimum.",
+        "component_refs": [],
+        "net_refs": [
+          "USB_DP"
+        ],
+        "evidence": {
+          "net": "USB_DP",
+          "min_spacing_mm": 0.08,
+          "required_min_spacing_mm": 0.1
+        },
+        "recommendations": [
+          "Increase spacing around USB_DP to meet fab clearance limits."
+        ],
+        "related_findings": [],
+        "tags": [
+          "fab_rules"
+        ],
+        "phase": "initial"
+      }
+    ],
+    "power": [
+      {
+        "finding_id": "b8096b80-043e-4a0b-b1cc-6bf037e8bbc1",
+        "agent_id": "agent.power",
+        "domain": "power",
+        "title": "1V8 rail exceeds U5 current limit",
+        "severity": "critical",
+        "category": "rail_overload",
+        "description": "U5 must source 0.165 A on 1V8, exceeding its 0.150 A limit.",
+        "component_refs": [
+          "U5"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "rail": "1V8",
+          "load_a": 0.165,
+          "max_current_a": 0.15,
+          "utilization_pct": 110.0,
+          "intentional_issue_id": "PWR-1V8-OVERLOAD"
+        },
+        "recommendations": [
+          "Increase 1V8 supply capacity or redistribute loads away from U5."
+        ],
+        "related_findings": [],
+        "tags": [
+          "rail_budget"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "f88947b7-a88b-4bfe-81d6-567b8a1b9626",
+        "agent_id": "agent.power",
+        "domain": "power",
+        "title": "3V3 rail exceeds U3 current limit",
+        "severity": "critical",
+        "category": "rail_overload",
+        "description": "U3 must source 0.828 A on 3V3, exceeding its 0.600 A limit.",
+        "component_refs": [
+          "U3"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "rail": "3V3",
+          "load_a": 0.828,
+          "max_current_a": 0.6,
+          "utilization_pct": 138.0,
+          "intentional_issue_id": "PWR-3V3-OVERLOAD"
+        },
+        "recommendations": [
+          "Increase 3V3 supply capacity or redistribute loads away from U3."
+        ],
+        "related_findings": [],
+        "tags": [
+          "rail_budget"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "691e9b6f-a038-4c95-92a2-da0478badc5d",
+        "agent_id": "agent.power",
+        "domain": "power",
+        "title": "U3 has insufficient thermal margin",
+        "severity": "critical",
+        "category": "thermal_margin",
+        "description": "U3 reaches 128.2 C at 55.0 C ambient, leaving -3.2 C margin.",
+        "component_refs": [
+          "U3"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "input_rail": "5V",
+          "output_rail": "3V3",
+          "power_loss_w": 1.408,
+          "junction_c": 128.2,
+          "thermal_margin_c": -3.2,
+          "intentional_issue_id": "PWR-U3-THERMAL"
+        },
+        "recommendations": [
+          "Reduce dissipation on U3 or replace it with a regulator that has more thermal headroom."
+        ],
+        "related_findings": [],
+        "tags": [
+          "thermal"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "c0c2d637-00f6-428e-8f84-b407109e314c",
+        "agent_id": "agent.power",
+        "domain": "power",
+        "title": "U8 lacks adequate 5V decoupling",
+        "severity": "critical",
+        "category": "decoupling",
+        "description": "U8 needs 1 local capacitor(s) on 5V within 4.0 mm, but only 0 are recorded at undefined mm.",
+        "component_refs": [
+          "U8"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "rail": "5V",
+          "required_count": 1,
+          "installed_count": 0,
+          "required_distance_mm": 4.0,
+          "installed_distance_mm": null,
+          "intentional_issue_id": "PWR-U8-DECOUPLING"
+        },
+        "recommendations": [
+          "Place the missing 5V decoupling capacitors closer to U8."
+        ],
+        "related_findings": [],
+        "tags": [
+          "power_integrity"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "c931a9ce-b39f-40f6-a905-197bd54f7179",
+        "agent_id": "agent.power",
+        "domain": "power",
+        "title": "5V rail has limited current headroom",
+        "severity": "warning",
+        "category": "rail_headroom",
+        "description": "5V is loaded to 0.978 A, leaving less than 10% margin on U4.",
+        "component_refs": [
+          "U4"
+        ],
+        "net_refs": [],
+        "evidence": {
+          "rail": "5V",
+          "load_a": 0.978,
+          "max_current_a": 1.0
+        },
+        "recommendations": [
+          "Increase margin on 5V before production release."
+        ],
+        "related_findings": [],
+        "tags": [
+          "rail_budget"
+        ],
+        "phase": "initial"
+      }
+    ],
+    "signal_integrity": [
+      {
+        "finding_id": "b401d0d0-a919-407c-b49f-a5c11c7c9fbf",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "CAN_BUS is missing required termination",
+        "severity": "critical",
+        "category": "termination",
+        "description": "CAN_BUS requires termination for its bus topology, but no termination resistor is present.",
+        "component_refs": [],
+        "net_refs": [
+          "CAN_H"
+        ],
+        "evidence": {
+          "net": "CAN_H",
+          "pair_id": "CAN_BUS",
+          "termination_required": true,
+          "termination_present": false,
+          "intentional_issue_id": "SI-CAN-TERMINATION"
+        },
+        "recommendations": [
+          "Add the required termination network for CAN_BUS at the bus endpoint."
+        ],
+        "related_findings": [],
+        "tags": [
+          "termination"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "5aff4cea-b75f-4ffd-b1c0-921b9eb657a4",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "USB_HS differential pair exceeds skew tolerance",
+        "severity": "critical",
+        "category": "diff_pair_skew",
+        "description": "USB_HS members differ by 5.20 mm, exceeding the 0.75 mm limit.",
+        "component_refs": [],
+        "net_refs": [
+          "USB_DP",
+          "USB_DN"
+        ],
+        "evidence": {
+          "pair_id": "USB_HS",
+          "skew_mm": 5.2,
+          "max_skew_mm": 0.75,
+          "intentional_issue_id": "SI-USB-SKEW"
+        },
+        "recommendations": [
+          "Length-match the USB_HS pair before sign-off."
+        ],
+        "related_findings": [],
+        "tags": [
+          "differential_pair"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "b3664180-1933-492d-acd7-3348057e6429",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "CAN_H has an excessive routing stub",
+        "severity": "warning",
+        "category": "stub_length",
+        "description": "CAN_H includes a 18.0 mm stub, exceeding the 10.0 mm guideline.",
+        "component_refs": [],
+        "net_refs": [
+          "CAN_H"
+        ],
+        "evidence": {
+          "net": "CAN_H",
+          "stub_length_mm": 18.0
+        },
+        "recommendations": [
+          "Shorten the branch stub on CAN_H or route it in-line."
+        ],
+        "related_findings": [],
+        "tags": [
+          "routing_topology"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "78384dc5-f848-4792-abcf-01853d7a128a",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "CAN_L has an excessive routing stub",
+        "severity": "warning",
+        "category": "stub_length",
+        "description": "CAN_L includes a 17.0 mm stub, exceeding the 10.0 mm guideline.",
+        "component_refs": [],
+        "net_refs": [
+          "CAN_L"
+        ],
+        "evidence": {
+          "net": "CAN_L",
+          "stub_length_mm": 17.0
+        },
+        "recommendations": [
+          "Shorten the branch stub on CAN_L or route it in-line."
+        ],
+        "related_findings": [],
+        "tags": [
+          "routing_topology"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "ca25d9c8-d701-4a4d-8b6f-32961a96bc24",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "RS485_A has an excessive routing stub",
+        "severity": "warning",
+        "category": "stub_length",
+        "description": "RS485_A includes a 16.0 mm stub, exceeding the 10.0 mm guideline.",
+        "component_refs": [],
+        "net_refs": [
+          "RS485_A"
+        ],
+        "evidence": {
+          "net": "RS485_A",
+          "stub_length_mm": 16.0
+        },
+        "recommendations": [
+          "Shorten the branch stub on RS485_A or route it in-line."
+        ],
+        "related_findings": [],
+        "tags": [
+          "routing_topology"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "412d03c6-e621-41f0-8b19-26edc7402947",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "SPI_SCK has elevated crosstalk risk",
+        "severity": "warning",
+        "category": "crosstalk",
+        "description": "SPI_SCK runs 29.0 mm next to USB_DP with only 0.08 mm spacing.",
+        "component_refs": [],
+        "net_refs": [
+          "SPI_SCK",
+          "USB_DP"
+        ],
+        "evidence": {
+          "net": "SPI_SCK",
+          "adjacent_nets": [
+            "USB_DP"
+          ],
+          "parallel_run_mm": 29.0,
+          "min_spacing_mm": 0.08,
+          "intentional_issue_id": "SI-SPI-CROSSTALK"
+        },
+        "recommendations": [
+          "Increase spacing or change layer assignment to reduce coupling on SPI_SCK."
+        ],
+        "related_findings": [],
+        "tags": [
+          "crosstalk"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "7b5cdd35-f295-44ba-80d9-0a05714d1867",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "U8 supply decoupling gap threatens interface edge quality",
+        "severity": "warning",
+        "category": "power_noise_correlation",
+        "description": "U8 lacks local supply decoupling, increasing common-mode noise and edge distortion risk on CAN_H, CAN_L.",
+        "component_refs": [
+          "U8"
+        ],
+        "net_refs": [
+          "CAN_H",
+          "CAN_L"
+        ],
+        "evidence": {
+          "linked_power_finding": "c0c2d637-00f6-428e-8f84-b407109e314c",
+          "component_ref": "U8",
+          "interface_types": [
+            "can"
+          ],
+          "intentional_issue_id": "XREV-U8-NOISE"
+        },
+        "recommendations": [
+          "Add the missing local decoupling at U8 before re-evaluating bus integrity."
+        ],
+        "related_findings": [
+          "c0c2d637-00f6-428e-8f84-b407109e314c"
+        ],
+        "tags": [
+          "cross_domain",
+          "power_noise"
+        ],
+        "phase": "cross_review"
+      },
+      {
+        "finding_id": "bacbc5b6-f0a8-4a96-9c46-460e091abc6a",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "USB_DN has elevated crosstalk risk",
+        "severity": "warning",
+        "category": "crosstalk",
+        "description": "USB_DN runs 24.0 mm next to USB_DP with only 0.08 mm spacing.",
+        "component_refs": [],
+        "net_refs": [
+          "USB_DN",
+          "USB_DP"
+        ],
+        "evidence": {
+          "net": "USB_DN",
+          "adjacent_nets": [
+            "USB_DP"
+          ],
+          "parallel_run_mm": 24.0,
+          "min_spacing_mm": 0.08
+        },
+        "recommendations": [
+          "Increase spacing or change layer assignment to reduce coupling on USB_DN."
+        ],
+        "related_findings": [],
+        "tags": [
+          "crosstalk"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "80c4a67c-a2dc-4473-a0f0-3260a2fdc533",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "USB_DN impedance deviates from target",
+        "severity": "warning",
+        "category": "impedance_mismatch",
+        "description": "USB_DN is routed at 79.0 ohm versus a 90.0 ohm target (12.2% error).",
+        "component_refs": [],
+        "net_refs": [
+          "USB_DN"
+        ],
+        "evidence": {
+          "net": "USB_DN",
+          "actual_impedance_ohm": 79.0,
+          "target_impedance_ohm": 90.0,
+          "mismatch_pct": 12.2,
+          "intentional_issue_id": "SI-USB-IMPEDANCE"
+        },
+        "recommendations": [
+          "Retune stackup or trace geometry so USB_DN meets its impedance target."
+        ],
+        "related_findings": [],
+        "tags": [
+          "impedance"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "cb702293-369b-46e8-8bd0-a4caa6f091fb",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "USB_DP has elevated crosstalk risk",
+        "severity": "warning",
+        "category": "crosstalk",
+        "description": "USB_DP runs 24.0 mm next to USB_DN, SPI_SCK with only 0.08 mm spacing.",
+        "component_refs": [],
+        "net_refs": [
+          "USB_DP",
+          "USB_DN",
+          "SPI_SCK"
+        ],
+        "evidence": {
+          "net": "USB_DP",
+          "adjacent_nets": [
+            "USB_DN",
+            "SPI_SCK"
+          ],
+          "parallel_run_mm": 24.0,
+          "min_spacing_mm": 0.08
+        },
+        "recommendations": [
+          "Increase spacing or change layer assignment to reduce coupling on USB_DP."
+        ],
+        "related_findings": [],
+        "tags": [
+          "crosstalk"
+        ],
+        "phase": "initial"
+      },
+      {
+        "finding_id": "22504a11-a418-469d-a6f3-f842ef2b2b0f",
+        "agent_id": "agent.signal_integrity",
+        "domain": "signal_integrity",
+        "title": "USB_DP impedance deviates from target",
+        "severity": "warning",
+        "category": "impedance_mismatch",
+        "description": "USB_DP is routed at 78.0 ohm versus a 90.0 ohm target (13.3% error).",
+        "component_refs": [],
+        "net_refs": [
+          "USB_DP"
+        ],
+        "evidence": {
+          "net": "USB_DP",
+          "actual_impedance_ohm": 78.0,
+          "target_impedance_ohm": 90.0,
+          "mismatch_pct": 13.3,
+          "intentional_issue_id": "SI-USB-IMPEDANCE"
+        },
+        "recommendations": [
+          "Retune stackup or trace geometry so USB_DP meets its impedance target."
+        ],
+        "related_findings": [],
+        "tags": [
+          "impedance"
+        ],
+        "phase": "initial"
+      }
+    ]
+  },
+  "cross_domain_correlations": [
+    {
+      "finding_id": "7b5cdd35-f295-44ba-80d9-0a05714d1867",
+      "domain": "signal_integrity",
+      "title": "U8 supply decoupling gap threatens interface edge quality",
+      "related_findings": [
+        "c0c2d637-00f6-428e-8f84-b407109e314c"
+      ],
+      "description": "U8 lacks local supply decoupling, increasing common-mode noise and edge distortion risk on CAN_H, CAN_L."
+    },
+    {
+      "finding_id": "9206273e-6e7a-4d23-8d7d-3ae88e0f9f6b",
+      "domain": "manufacturability",
+      "title": "CAN_BUS lacks any rework footprint for the missing termination",
+      "related_findings": [
+        "b401d0d0-a919-407c-b49f-a5c11c7c9fbf"
+      ],
+      "description": "CAN_BUS has no reserved footprint near the connector, so adding the missing termination would require a board respin rather than a simple ECO."
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "4dfa5002-00df-4f5f-93b5-33f2e4575757",
+      "finding_id": "4ed65cc9-112a-4653-93ee-f75cc3e2a293",
+      "topic": "U3 is a BOM cost outlier",
+      "agents": [
+        "agent.bom",
+        "agent.power"
+      ],
+      "summary": "power disagreed with the recommendation attached to bom_cost finding 'U3 is a BOM cost outlier'.",
+      "decision": "Accept power objection and downgrade or reject the original recommendation.",
+      "rationale": "Reject LDO33-500: 3V3 already draws 0.828 A, above the alternative's 0.500 A limit.",
+      "resolution_owner": "power",
+      "severity": "critical",
+      "related_comment_ids": [
+        "cdbc82c5-9875-4efb-a489-67147fdbe186"
+      ]
+    }
+  ],
+  "prioritized_actions": [
+    {
+      "priority": 1,
+      "severity": "critical",
+      "domain": "power",
+      "finding_id": "b8096b80-043e-4a0b-b1cc-6bf037e8bbc1",
+      "action": "Increase 1V8 supply capacity or redistribute loads away from U5."
+    },
+    {
+      "priority": 2,
+      "severity": "critical",
+      "domain": "power",
+      "finding_id": "f88947b7-a88b-4bfe-81d6-567b8a1b9626",
+      "action": "Increase 3V3 supply capacity or redistribute loads away from U3."
+    },
+    {
+      "priority": 3,
+      "severity": "critical",
+      "domain": "power",
+      "finding_id": "691e9b6f-a038-4c95-92a2-da0478badc5d",
+      "action": "Reduce dissipation on U3 or replace it with a regulator that has more thermal headroom."
+    },
+    {
+      "priority": 4,
+      "severity": "critical",
+      "domain": "power",
+      "finding_id": "c0c2d637-00f6-428e-8f84-b407109e314c",
+      "action": "Place the missing 5V decoupling capacitors closer to U8."
+    },
+    {
+      "priority": 5,
+      "severity": "critical",
+      "domain": "signal_integrity",
+      "finding_id": "b401d0d0-a919-407c-b49f-a5c11c7c9fbf",
+      "action": "Add the required termination network for CAN_BUS at the bus endpoint."
+    },
+    {
+      "priority": 6,
+      "severity": "critical",
+      "domain": "signal_integrity",
+      "finding_id": "5aff4cea-b75f-4ffd-b1c0-921b9eb657a4",
+      "action": "Length-match the USB_HS pair before sign-off."
+    },
+    {
+      "priority": 7,
+      "severity": "critical",
+      "domain": "manufacturability",
+      "finding_id": "b505bb8d-ac8e-4f27-95d8-b63c94e6a83b",
+      "action": "Widen SPI_SCK or move it to a fab process that supports finer geometry."
+    },
+    {
+      "priority": 8,
+      "severity": "critical",
+      "domain": "manufacturability",
+      "finding_id": "e67a5173-3b46-413f-abfe-f16b0da5e95d",
+      "action": "Increase via drill or pad diameter on USB_DP to meet fab capabilities."
+    },
+    {
+      "priority": 9,
+      "severity": "warning",
+      "domain": "power",
+      "finding_id": "c931a9ce-b39f-40f6-a905-197bd54f7179",
+      "action": "Increase margin on 5V before production release."
+    },
+    {
+      "priority": 10,
+      "severity": "warning",
+      "domain": "signal_integrity",
+      "finding_id": "b3664180-1933-492d-acd7-3348057e6429",
+      "action": "Shorten the branch stub on CAN_H or route it in-line."
+    },
+    {
+      "priority": 11,
+      "severity": "warning",
+      "domain": "signal_integrity",
+      "finding_id": "78384dc5-f848-4792-abcf-01853d7a128a",
+      "action": "Shorten the branch stub on CAN_L or route it in-line."
+    },
+    {
+      "priority": 12,
+      "severity": "warning",
+      "domain": "signal_integrity",
+      "finding_id": "ca25d9c8-d701-4a4d-8b6f-32961a96bc24",
+      "action": "Shorten the branch stub on RS485_A or route it in-line."
+    },
+    {
+      "priority": 13,
+      "severity": "warning",
+      "domain": "signal_integrity",
+      "finding_id": "412d03c6-e621-41f0-8b19-26edc7402947",
+      "action": "Increase spacing or change layer assignment to reduce coupling on SPI_SCK."
+    },
+    {
+      "priority": 14,
+      "severity": "warning",
+      "domain": "signal_integrity",
+      "finding_id": "7b5cdd35-f295-44ba-80d9-0a05714d1867",
+      "action": "Add the missing local decoupling at U8 before re-evaluating bus integrity."
+    },
+    {
+      "priority": 15,
+      "severity": "warning",
+      "domain": "signal_integrity",
+      "finding_id": "bacbc5b6-f0a8-4a96-9c46-460e091abc6a",
+      "action": "Increase spacing or change layer assignment to reduce coupling on USB_DN."
+    },
+    {
+      "priority": 16,
+      "severity": "warning",
+      "domain": "signal_integrity",
+      "finding_id": "80c4a67c-a2dc-4473-a0f0-3260a2fdc533",
+      "action": "Retune stackup or trace geometry so USB_DN meets its impedance target."
+    },
+    {
+      "priority": 17,
+      "severity": "warning",
+      "domain": "signal_integrity",
+      "finding_id": "cb702293-369b-46e8-8bd0-a4caa6f091fb",
+      "action": "Increase spacing or change layer assignment to reduce coupling on USB_DP."
+    },
+    {
+      "priority": 18,
+      "severity": "warning",
+      "domain": "signal_integrity",
+      "finding_id": "22504a11-a418-469d-a6f3-f842ef2b2b0f",
+      "action": "Retune stackup or trace geometry so USB_DP meets its impedance target."
+    },
+    {
+      "priority": 19,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "b55cdab0-3155-4578-b802-28bb1bfd60cc",
+      "action": "Adjust board outline or rail strategy so the design fits a standard assembly panel."
+    },
+    {
+      "priority": 20,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "9206273e-6e7a-4d23-8d7d-3ae88e0f9f6b",
+      "action": "Reserve a DNI termination footprint for CAN_BUS in the next layout iteration."
+    },
+    {
+      "priority": 21,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "58a68d1d-60fd-4e19-9a20-a880dd865c96",
+      "action": "Use a compatible alternate package or plan a dedicated manual assembly step for J4."
+    },
+    {
+      "priority": 22,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "5e2d0967-3a44-4583-86b0-903101871837",
+      "action": "Balance copper and thermal relief around R24 to reduce tombstoning risk."
+    },
+    {
+      "priority": 23,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "4b1a3888-d04e-4e46-9f53-2c29d4d0407f",
+      "action": "Balance copper and thermal relief around R25 to reduce tombstoning risk."
+    },
+    {
+      "priority": 24,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "277286c8-8bfc-4046-be41-dbb88cfff9d2",
+      "action": "Increase spacing around SPI_SCK to meet fab clearance limits."
+    },
+    {
+      "priority": 25,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "e0b45594-823b-491f-8427-3ffd112c7dc9",
+      "action": "Open spacing around U1 or tighten stencil/paste strategy before manufacture."
+    },
+    {
+      "priority": 26,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "00ef7d99-c335-4853-bf76-e8ab5adffe4c",
+      "action": "Spread passives away from U1 to create assembly escape room and probe access."
+    },
+    {
+      "priority": 27,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "1f261bf8-4fad-4788-b72a-ecf8e34826b5",
+      "action": "Increase spacing around USB_DN to meet fab clearance limits."
+    },
+    {
+      "priority": 28,
+      "severity": "warning",
+      "domain": "manufacturability",
+      "finding_id": "b5ba8d2c-a992-490b-8ac1-c590eba4d55e",
+      "action": "Increase spacing around USB_DP to meet fab clearance limits."
+    },
+    {
+      "priority": 29,
+      "severity": "warning",
+      "domain": "bom_cost",
+      "finding_id": "9bdf7c5f-b69f-4a4e-b30e-e2d432ccdcb6",
+      "action": "Replace REG-3V3-HOT with a current-life-cycle alternative before release."
+    },
+    {
+      "priority": 30,
+      "severity": "warning",
+      "domain": "bom_cost",
+      "finding_id": "4ed65cc9-112a-4653-93ee-f75cc3e2a293",
+      "action": "Evaluate lower-cost alternatives for REG-3V3-HOT without violating electrical margins."
+    },
+    {
+      "priority": 31,
+      "severity": "warning",
+      "domain": "bom_cost",
+      "finding_id": "d4dde9c0-072a-4e35-9615-924ff32c5e36",
+      "action": "Replace CAN-LEGACY-5V with a current-life-cycle alternative before release."
+    },
+    {
+      "priority": 32,
+      "severity": "warning",
+      "domain": "bom_cost",
+      "finding_id": "256ed9c2-aa07-4fae-aa65-52bf6dd9eda6",
+      "action": "Evaluate lower-cost alternatives for CAN-LEGACY-5V without violating electrical margins."
+    },
+    {
+      "priority": 33,
+      "severity": "warning",
+      "domain": "bom_cost",
+      "finding_id": "992e9329-8a8d-4065-8c92-46bcd524c297",
+      "action": "Qualify at least one alternate source or replacement for CAN-LEGACY-5V."
+    },
+    {
+      "priority": 34,
+      "severity": "critical",
+      "domain": "conflict_resolution",
+      "finding_id": "4ed65cc9-112a-4653-93ee-f75cc3e2a293",
+      "action": "Accept power objection and downgrade or reject the original recommendation."
+    }
+  ],
+  "metadata": {
+    "review_comments": [
+      {
+        "comment_id": "dd6435b0-a646-46ee-8314-a90b122e4ebb",
+        "finding_id": "c0c2d637-00f6-428e-8f84-b407109e314c",
+        "reviewer_id": "agent.signal_integrity",
+        "reviewer_domain": "signal_integrity",
+        "stance": "support",
+        "rationale": "The missing decoupling on U8 also affects interface signal quality on CAN_H, CAN_L.",
+        "supporting_data": {
+          "component_ref": "U8",
+          "nets": [
+            "CAN_H",
+            "CAN_L"
+          ]
+        },
+        "proposed_severity": null,
+        "new_finding_id": "7b5cdd35-f295-44ba-80d9-0a05714d1867"
+      },
+      {
+        "comment_id": "f1f0845a-d46f-4ff8-95e3-299a29c52ce8",
+        "finding_id": "b401d0d0-a919-407c-b49f-a5c11c7c9fbf",
+        "reviewer_id": "agent.bom",
+        "reviewer_domain": "bom_cost",
+        "stance": "support",
+        "rationale": "Adding the missing termination parts has negligible cost impact and reduces field-return risk.",
+        "supporting_data": {
+          "estimated_cost_delta_usd": 0.02
+        },
+        "proposed_severity": null,
+        "new_finding_id": null
+      },
+      {
+        "comment_id": "9cef7edd-353c-4970-b08c-809147d9b2de",
+        "finding_id": "b401d0d0-a919-407c-b49f-a5c11c7c9fbf",
+        "reviewer_id": "agent.dfm",
+        "reviewer_domain": "manufacturability",
+        "stance": "support",
+        "rationale": "The missing termination is harder to correct because no assembly-ready footprint was reserved.",
+        "supporting_data": {
+          "pair_id": "CAN_BUS"
+        },
+        "proposed_severity": null,
+        "new_finding_id": "9206273e-6e7a-4d23-8d7d-3ae88e0f9f6b"
+      },
+      {
+        "comment_id": "cdbc82c5-9875-4efb-a489-67147fdbe186",
+        "finding_id": "4ed65cc9-112a-4653-93ee-f75cc3e2a293",
+        "reviewer_id": "agent.power",
+        "reviewer_domain": "power",
+        "stance": "disagree",
+        "rationale": "Reject LDO33-500: 3V3 already draws 0.828 A, above the alternative's 0.500 A limit.",
+        "supporting_data": {
+          "rail": "3V3",
+          "actual_load_a": 0.828,
+          "alternative_mpn": "LDO33-500",
+          "alternative_max_current_a": 0.5
+        },
+        "proposed_severity": "critical",
+        "new_finding_id": null
+      }
+    ],
+    "intentional_issues": [
+      {
+        "issue_id": "PWR-3V3-OVERLOAD",
+        "domain": "power",
+        "category": "rail_overload",
+        "references": [
+          "U3",
+          "3V3"
+        ],
+        "description": "3.3 V LDO is intentionally overloaded."
+      },
+      {
+        "issue_id": "PWR-U3-THERMAL",
+        "domain": "power",
+        "category": "thermal_margin",
+        "references": [
+          "U3",
+          "3V3"
+        ],
+        "description": "3.3 V LDO intentionally exceeds safe thermal margin."
+      },
+      {
+        "issue_id": "PWR-1V8-OVERLOAD",
+        "domain": "power",
+        "category": "rail_overload",
+        "references": [
+          "U5",
+          "1V8"
+        ],
+        "description": "1.8 V LDO is intentionally overloaded."
+      },
+      {
+        "issue_id": "PWR-U8-DECOUPLING",
+        "domain": "power",
+        "category": "decoupling",
+        "references": [
+          "U8",
+          "5V"
+        ],
+        "description": "CAN transceiver intentionally has no local decoupling."
+      },
+      {
+        "issue_id": "SI-USB-IMPEDANCE",
+        "domain": "signal_integrity",
+        "category": "impedance_mismatch",
+        "references": [
+          "USB_HS"
+        ],
+        "description": "USB differential routing intentionally misses impedance target."
+      },
+      {
+        "issue_id": "SI-USB-SKEW",
+        "domain": "signal_integrity",
+        "category": "diff_pair_skew",
+        "references": [
+          "USB_HS"
+        ],
+        "description": "USB differential pair intentionally exceeds skew limit."
+      },
+      {
+        "issue_id": "SI-CAN-TERMINATION",
+        "domain": "signal_integrity",
+        "category": "termination",
+        "references": [
+          "CAN_BUS"
+        ],
+        "description": "CAN bus intentionally lacks termination."
+      },
+      {
+        "issue_id": "SI-SPI-CROSSTALK",
+        "domain": "signal_integrity",
+        "category": "crosstalk",
+        "references": [
+          "SPI_SCK"
+        ],
+        "description": "SPI clock intentionally routes too close to another high-speed net."
+      },
+      {
+        "issue_id": "BOM-U3-COST",
+        "domain": "bom_cost",
+        "category": "cost_outlier",
+        "references": [
+          "U3"
+        ],
+        "description": "3.3 V regulator is intentionally priced above category norm."
+      },
+      {
+        "issue_id": "BOM-U8-SINGLE-SOURCE",
+        "domain": "bom_cost",
+        "category": "single_source",
+        "references": [
+          "U8"
+        ],
+        "description": "CAN transceiver is intentionally single-sourced."
+      },
+      {
+        "issue_id": "BOM-U8-OBSOLESCENCE",
+        "domain": "bom_cost",
+        "category": "obsolescence",
+        "references": [
+          "U8"
+        ],
+        "description": "CAN transceiver is intentionally NRND."
+      },
+      {
+        "issue_id": "DFM-SPI-WIDTH",
+        "domain": "manufacturability",
+        "category": "trace_width",
+        "references": [
+          "SPI_SCK"
+        ],
+        "description": "SPI clock is intentionally narrower than the fab minimum."
+      },
+      {
+        "issue_id": "DFM-USB-VIA",
+        "domain": "manufacturability",
+        "category": "via_geometry",
+        "references": [
+          "USB_DP"
+        ],
+        "description": "USB differential via intentionally violates drill and annular rules."
+      },
+      {
+        "issue_id": "DFM-U1-DENSITY",
+        "domain": "manufacturability",
+        "category": "placement_density",
+        "references": [
+          "U1"
+        ],
+        "description": "MCU area is intentionally over-packed."
+      },
+      {
+        "issue_id": "DFM-R24-TOMBSTONING",
+        "domain": "manufacturability",
+        "category": "tombstoning",
+        "references": [
+          "R24"
+        ],
+        "description": "R24 intentionally has copper imbalance that can tombstone it."
+      },
+      {
+        "issue_id": "XREV-U8-NOISE",
+        "domain": "signal_integrity",
+        "category": "power_noise_correlation",
+        "references": [
+          "U8"
+        ],
+        "description": "Cross-review should connect the missing CAN decoupling to bus edge quality risk."
+      },
+      {
+        "issue_id": "XREV-CAN-REWORK",
+        "domain": "manufacturability",
+        "category": "reworkability",
+        "references": [
+          "CAN_BUS"
+        ],
+        "description": "Cross-review should identify that the missing CAN termination has no fallback footprint."
+      }
+    ]
+  }
+}

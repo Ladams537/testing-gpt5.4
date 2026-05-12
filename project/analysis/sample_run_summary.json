@@ -1,0 +1,15 @@
+{
+  "average_latency_ms": 75597.4835,
+  "backpressure_events": 203,
+  "completed_at": "2026-03-15T16:51:27.966001+00:00",
+  "generated_anomalies": 3980,
+  "generated_messages": 52200,
+  "max_queue_depth": 52200,
+  "run_id": "run-20260315164803",
+  "schema_events": 81,
+  "started_at": "2026-03-15T16:48:03.161683+00:00",
+  "stopped_early": false,
+  "throughput_msgs_per_sec": 254.8774,
+  "total_detected_anomalies": 7513,
+  "total_messages_processed": 52200
+}
